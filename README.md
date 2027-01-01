@@ -4,7 +4,7 @@ Java domain model of a spreadsheet, with a text console for setting and viewing 
 
 ## Run
 
-**Requirements:** JDK 17 (the Java version targeted by `pom.xml`) and IntelliJ IDEA with Maven project support.
+**Requirements:** JDK 17 (the Java version targeted by `pom.xml`); IntelliJ IDEA with Maven project support is optional if using the terminal commands below.
 
 Open this Maven project in IntelliJ IDEA and run `softeng.spreadsheet.ConsoleApp` from `src/main/java`. To run the dependency-free checks, launch `softeng.spreadsheet.SpreadsheetTest` from `src/test/java`.
 
@@ -15,6 +15,20 @@ Open this Maven project in IntelliJ IDEA and run `softeng.spreadsheet.ConsoleApp
 ```text
 ALL 29 CHECKS PASSED.
 ```
+
+### Run from a terminal (no IntelliJ required)
+
+With a full JDK 17 installed, open a terminal in the repository root (the folder containing `pom.xml`) and run:
+
+```sh
+javac --release 17 -encoding UTF-8 -d target/smoke-check -sourcepath src/main/java src/main/java/softeng/spreadsheet/ConsoleApp.java src/test/java/softeng/spreadsheet/SpreadsheetTest.java
+java -cp target/smoke-check softeng.spreadsheet.SpreadsheetTest
+java -cp target/smoke-check softeng.spreadsheet.ConsoleApp
+```
+
+The first command compiles the console and standalone checks, including the domain classes referenced by them. The second runs the checks; the third starts the interactive console. No Maven dependencies are needed for this path.
+
+**Smoke test (2027-01-01):** compiled the current public Java sources with the OpenJDK 21 compiler module using `-source 17 -target 17` (Java 17 class-file target), then ran them on OpenJDK 21: `ALL 29 CHECKS PASSED.` Also ran the console S2V round trip below, confirming the saved row and restored formula, number and empty cell. The compiler-only environment did not include the Java 17 API signature archive, so this is not a full JDK 17 or `--release 17` verification.
 
 ## Try an S2V round trip
 
@@ -43,7 +57,7 @@ Type: FORMULA
 
 The original formula is restored without evaluation. S2V export rejects line breaks in cells and literal semicolons in text cells to avoid ambiguous data.
 
-The example and check count were verified against [the persistence code](src/main/java/softeng/spreadsheet/SpreadsheetIO.java), [console code](src/main/java/softeng/spreadsheet/ConsoleApp.java), and [standalone test source](src/test/java/softeng/spreadsheet/SpreadsheetTest.java). The output above is expected from the source, not a new test-run result.
+The example and check count were verified against [the persistence code](src/main/java/softeng/spreadsheet/SpreadsheetIO.java), [console code](src/main/java/softeng/spreadsheet/ConsoleApp.java), and [standalone test source](src/test/java/softeng/spreadsheet/SpreadsheetTest.java). The displayed S2V row and restored A1 content/type were also confirmed in the 2027-01-01 console smoke test described above.
 
 ## Deliverable 2 scope
 
